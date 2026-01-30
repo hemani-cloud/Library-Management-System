@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Library Management System </title>
+    <style>
+        * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 14px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+
+  background: transparent;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar.scrolled {
+  background: #fff3e0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+}
+
+.login-btn {
+  background: #ff9800;
+  border: none;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Space for fixed navbar */
+body {
+  padding-top: 80px;
+}
+.confirm-borrow {
+    padding: 40px 60px;
+    
+}
+
+.confirm-borrow h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* Book Card */
+.borrow-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    margin-bottom: 25px;
+}
+
+.borrow-info h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.borrow-info .author {
+    color: #64748b;
+    font-size: 15px;
+}
+
+.borrow-image img {
+    width: 350px;
+    border-radius: 10px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+/* Dates */
+.borrow-dates {
+    display: flex;
+    gap: 40px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+}
+
+.date-box {
+    flex: 1;
+}
+
+.date-box .label {
+    display: block;
+    font-size: 16px;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.date-box .value {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Note */
+.borrow-note {
+    font-size: 18px;
+    color: #374151;
+    margin-bottom: 30px;
+    max-width: 900px;
+}
+
+/* Actions */
+.borrow-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.confirm-btn {
+    background: #f59e0b;
+    color: #fff;
+    border: none;
+    padding: 12px 26px;
+    font-size: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.confirm-btn:hover {
+    background: #d97706;
+}
+
+.cancel-btn {
+    background: #f3f4f6;
+    border: none;
+    padding: 10px 22px;
+    font-size: 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+.cancel-btn:hover {
+    background: #e5e7eb;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .borrow-card {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .borrow-dates {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .borrow-actions {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+}
+
+
+.footer {
+  background: #fff3e0;
+  padding: 50px 40px 20px;
+  color: #5f6f85;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+.footer-col h3,
+.footer-col h4 {
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  text-decoration: none;
+  color: #5f6f85;
+  font-size: 20px;
+}
+
+.footer-col ul li a:hover {
+  color: #ff9800;
+}
+
+.footer-col p {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.social-title {
+  margin-top: 18px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.social-icons a {
+  font-size: 22px;
+  text-decoration: none;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid #e0e0e0;
+  font-size: 20px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <span class="icon">📚</span>
+            <span class="brand">Books World</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="Home.html">Home</a>
+            <a href="Books.html">Books</a>
+            <a href="About.html">About</a>
+            <a href="Contact.html">Contact</a>
+            <a href="Login.html"><button class="login-btn">Login</button></a>
+        </nav>
+    </header>
+    <section class="confirm-borrow">
+        <h1>Confirm Borrow</h1>
+
+        <!-- Book Card -->
+        <div class="borrow-card">
+            <div class="borrow-info">
+                <h2>The History of Science</h2>
+                <p class="author">By Dr. Eleanor Vance</p>
+            </div>
+
+            <div class="borrow-image">
+                <img src="Images/394d8a2ad58b7d64ff01fa3717dc9dc6ae4883d6.png" alt="The History of Science">
+            </div>
+        </div>
+
+        <!-- Dates -->
+        <div class="borrow-dates">
+            <div class="date-box">
+                <span class="label">Issue Date</span>
+                <span class="value">July 20, 2024</span>
+            </div>
+            <div class="date-box">
+                <span class="label">Return Date</span>
+                <span class="value">August 19, 2024</span>
+            </div>
+        </div>
+
+        <!-- Note -->
+        <p class="borrow-note">
+            Please confirm the details below before borrowing the book. Once confirmed,
+            the book will be issued to your account, and you will be notified of the due date.
+        </p>
+
+        <!-- Actions -->
+        <div class="borrow-actions">
+            <a href="Confirm Borrow.html"><button class="confirm-btn">Confirm Borrow</button></a>
+            <button class="cancel-btn">Cancel</button>
+        </div>
+    </section>
+
+ 
+
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Brand & Links -->
+            <div class="footer-col">
+                <h3 class="logo">📚 Books World</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Books</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Policies -->
+            <div class="footer-col">
+                <h4> </h4>
+                <ul>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Address -->
+            <div class="footer-col">
+                <h4>Address</h4>
+                <p>45, west street, corner</p>
+                <p>3rd floor, Chennai - 60001</p>
+            </div>
+
+            <!-- Email & Social -->
+            <div class="footer-col">
+                <h4>Email</h4>
+                <p>paygen1234@gmail.com</p>
+
+                <h4 class="social-title">Social</h4>
+                <div class="social-icons">
+                    <a href="#">🌐</a>
+                    <a href="#">💬</a>
+                    <a href="#">📸</a>
+                    <a href="#">▶️</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2024 Academica Library. All rights reserved.
+        </div>
+    </footer>
+
+<script>
+  const navbar = document.getElementById("navbar");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 50) {
+      navbar.classList.add("scrolled");
+    } else {
+      navbar.classList.remove("scrolled");
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System </title>
+    <style>
+        * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 14px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+
+  background: transparent;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar.scrolled {
+  background: #fff3e0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+}
+
+.login-btn {
+  background: #ff9800;
+  border: none;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.register{
+    border: none;
+    font-size: 1.2rem;
+}
+/* Space for fixed navbar */
+body {
+  padding-top: 80px;
+}
+
+.search-books {
+    padding: 40px 60px;
+}
+
+.search-books h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.search-books p {
+    font-size: 16px;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+/* Search Box */
+.search-box {
+    display: flex;
+    align-items: center;
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 14px 16px;
+    max-width: 100%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.search-icon {
+    font-size: 18px;
+    color: #64748b;
+    margin-right: 10px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    width: 100%;
+    color: #334155;
+}
+
+.search-box input::placeholder {
+    color: #64748b;
+}
+.book-list {
+    padding: 40px 60px;
+}
+
+/* Grid */
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px;
+}
+
+.book-card {
+    text-align: left;
+}
+
+.book-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.book-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #0f172a;
+}
+
+.book-card p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* Pagination */
+.pagination {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.pagination span {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #334155;
+}
+
+.pagination span.active {
+    background: #e5e7eb;
+    font-weight: 600;
+}
+
+.pagination span.arrow {
+    font-size: 18px;
+}
+
+.footer {
+  background: #fff3e0;
+  padding: 50px 40px 20px;
+  color: #5f6f85;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+.footer-col h3,
+.footer-col h4 {
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  text-decoration: none;
+  color: #5f6f85;
+  font-size: 20px;
+}
+
+.footer-col ul li a:hover {
+  color: #ff9800;
+}
+
+.footer-col p {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.social-title {
+  margin-top: 18px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.social-icons a {
+  font-size: 22px;
+  text-decoration: none;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid #e0e0e0;
+  font-size: 20px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <span class="icon">📚</span>
+            <span class="brand">Books World</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="Home.html">Home</a>
+            <a href="Books.html">Books</a>
+            <a href="About.html">About</a>
+            <a href="Contact.html">Contact</a>
+            <a href="Login.html"><button class="login-btn">Login</button></a>
+            <button class="register">Register</button>
+        </nav>
+    </header>
+    <section class="search-books">
+        <h1>Search & Browse Books</h1>
+        <p>Explore our extensive collection of academic resources.</p>
+
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Search for books by title, author, or keyword">
+        </div>
+    </section>
+    <section class="book-list">
+        <div class="books-grid">
+
+            <div class="book-card">
+                <a href="Book Details.html"><img src="Images/Depth 6, Frame 4.jpg" alt=""></a>
+                <h3>Introduction to Quantum Physics</h3>
+                <p>Dr. Ethan Harper</p>
+            </div>
+
+            <div class="book-card">
+                <img src="Images/Depth 7, Frame 1.jpg" alt="">
+                <h3>The History of Ancient Civilizations</h3>
+                <p>Dr. Eleanor Vance</p>
+            </div>
+
+            <div class="book-card">
+                <img src="Images/Depth 7, Frame 2.jpg" alt="">
+                <h3>Advanced Calculus for Engineers</h3>
+                <p>Prof. Charles Bennett</p>
+            </div>
+
+            <div class="book-card">
+                <img src="Images/Depth 7, Frame 3.jpg" alt="">
+                <h3>Molecular Biology: A Comprehensive Guide</h3>
+                <p>Dr. Olivia Carter</p>
+            </div>
+
+            <div class="book-card">
+                <img src="Images/Depth 7, Frame 4.jpg" alt="">
+                <h3>Shakespeare's Complete Works</h3>
+                <p>William Shakespeare</p>
+            </div>
+
+            <div class="book-card">
+                <img src="Images/Depth 7, Frame 5.jpg" alt="">
+                <h3>The Art of Data Analysis</h3>
+                <p>Dr. Sophia Turner</p>
+            </div>
+
+            <div class="book-card">
+                <img src="Images/Depth 7, Frame 6.jpg" alt="">
+                <h3>Philosophy of Mind</h3>
+                <p>Prof. Daniel Reed</p>
+            </div>
+
+            <div class="book-card">
+                <img src="Images/Depth 7, Frame 7.jpg" alt="">
+                <h3>World Economic Trends 2024</h3>
+                <p>Global Economics Institute</p>
+            </div>
+
+            <div class="book-card">
+                <img src="Images/Depth 7, Frame 8.jpg" alt="">
+                <h3>Creative Writing Handbook</h3>
+                <p>Ms. Amelia Hayes</p>
+            </div>
+
+            <div class="book-card">
+                <img src="Images/Depth 7, Frame 0.jpg" alt="">
+                <h3>Environmental Science Fundamentals</h3>
+                <p>Dr. Noah Foster</p>
+            </div>
+
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <span class="arrow">‹</span>
+            <span class="active">1</span>
+            <span>2</span>
+            <span>3</span>
+            <span>4</span>
+            <span>5</span>
+            <span class="arrow">›</span>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Brand & Links -->
+            <div class="footer-col">
+                <h3 class="logo">📚 Books World</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Books</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Policies -->
+            <div class="footer-col">
+                <h4> </h4>
+                <ul>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Address -->
+            <div class="footer-col">
+                <h4>Address</h4>
+                <p>45, west street, corner</p>
+                <p>3rd floor, Chennai - 60001</p>
+            </div>
+
+            <!-- Email & Social -->
+            <div class="footer-col">
+                <h4>Email</h4>
+                <p>paygen1234@gmail.com</p>
+
+                <h4 class="social-title">Social</h4>
+                <div class="social-icons">
+                    <a href="#">🌐</a>
+                    <a href="#">💬</a>
+                    <a href="#">📸</a>
+                    <a href="#">▶️</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2024 Academica Library. All rights reserved.
+        </div>
+    </footer>
+
+<script>
+  const navbar = document.getElementById("navbar");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 50) {
+      navbar.classList.add("scrolled");
+    } else {
+      navbar.classList.remove("scrolled");
+    }
+  });
+</script>
+
+</body>
+</html>

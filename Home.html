@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System </title>
+    <style>
+        * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 14px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+
+  background: transparent;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar.scrolled {
+  background: #fff3e0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+}
+
+.login-btn {
+  background: #ff9800;
+  border: none;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Space for fixed navbar */
+body {
+  padding-top: 80px;
+}
+
+.hero {
+  position: relative;
+  height: 90vh;
+  background: url("Images/Depth\ 6\,\ Frame\ 0.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  color: #fff;
+  padding: 20px;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.btn {
+  padding: 12px 26px;
+  border-radius: 8px;
+  font-size: 16px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn.primary {
+  background-color: #ff9800;
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background-color: #e68900;
+}
+
+.btn.secondary {
+  background-color: #fff;
+  color: #000;
+}
+
+.btn.secondary:hover {
+  background-color: #f2f2f2;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 32px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+}
+.features {
+  padding: 80px 40px;
+  background-color: #ffffff;
+}
+
+.features-header {
+  max-width: 700px;
+  margin-bottom: 50px;
+}
+
+.features-header h2 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.features-header p {
+  font-size: 16px;
+  color: #555;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.feature-card {
+  background: #fff4e5;
+  border: 2px solid #ff9800;
+  border-radius: 14px;
+  padding: 28px 24px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.15);
+}
+
+.feature-card .icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+.feature-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  font-size: 14px;
+  color: #5f6f85;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .features {
+    padding: 60px 20px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.why-choose {
+  padding: 80px 40px;
+  background: #ffffff;
+}
+
+.why-choose h2 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 50px;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.why-card {
+  background: #eceff1;
+  padding: 26px 24px;
+  border-radius: 12px;
+  border: 1px solid #cfd8dc;
+  box-shadow: 0 6px 14px grey;
+  transition: transform 0.3s ease;
+}
+
+.why-card:hover {
+  transform: translateY(-6px);
+}
+
+.why-card .icon {
+  font-size: 26px;
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+.why-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.why-card p {
+  font-size: 14px;
+  color: #607d8b;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.offer {
+  padding: 80px 40px;
+  background: #ffffff;
+}
+
+.offer h2 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 50px;
+}
+
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+}
+
+.offer-card {
+  background: #e9fbfd;
+  border: 1px solid #9ccfd9;
+  border-radius: 14px;
+  padding: 28px 22px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.offer-card:hover {
+  transform: translateY(-6px);
+}
+
+.offer-card .icon {
+  font-size: 26px;
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+.offer-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.offer-card p {
+  font-size: 14px;
+  color: #607d8b;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .offer-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .offer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .offer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.footer {
+  background: #fff3e0;
+  padding: 50px 40px 20px;
+  color: #5f6f85;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+.footer-col h3,
+.footer-col h4 {
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  text-decoration: none;
+  color: #5f6f85;
+  font-size: 20px;
+}
+
+.footer-col ul li a:hover {
+  color: #ff9800;
+}
+
+.footer-col p {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.social-title {
+  margin-top: 18px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.social-icons a {
+  font-size: 22px;
+  text-decoration: none;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid #e0e0e0;
+  font-size: 20px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+    </style>
+</head>
+<body>
+    <header class="navbar">
+  <div class="logo">
+    <span class="icon">📚</span>
+    <span class="brand">Books World</span>
+  </div>
+
+  <nav class="nav-links">
+    <a href="Home.html">Home</a>
+    <a href="Books.html">Books</a>
+    <a href="About.html">About</a>
+    <a href="Contact.html">Contact</a>
+    <a href="Login.html"><button class="login-btn">Login</button></a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <h1>Smart Library Management System</h1>
+    <p>
+      Streamline your library operations with our intuitive and powerful
+      platform. Manage books, members, and more with ease.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="Books.html" class="btn primary">Browse Books</a>
+      <a href="Login.html" class="btn secondary">Login</a>
+    </div>
+  </div>
+</section>
+<section class="features">
+  <div class="features-header">
+    <h2>Key Features</h2>
+    <p>
+      Explore the powerful features that make our library management system
+      the best choice for your institution.
+    </p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="icon">🔍</span>
+      <h3>Search Books</h3>
+      <p>
+        Quickly find books by title, author, or keyword with our advanced
+        search functionality.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <span class="icon">📖</span>
+      <h3>Borrow & Return</h3>
+      <p>
+        Easily manage borrowing and returning of books with a simple and
+        intuitive interface.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <span class="icon">📅</span>
+      <h3>Track Due Dates</h3>
+      <p>
+        Keep track of due dates and send reminders to members to avoid late
+        returns.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <span class="icon">⚙️</span>
+      <h3>Admin Management</h3>
+      <p>
+        Manage all aspects of your library, including books, members, and
+        settings, with our comprehensive admin panel.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="why-choose">
+  <h2>Why Choose Us</h2>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="icon">🖱️</span>
+      <h3>Simple Interface</h3>
+      <p>Intuitive design for easy navigation and use.</p>
+    </div>
+
+    <div class="why-card">
+      <span class="icon">⏱️</span>
+      <h3>Accurate & Fast Management</h3>
+      <p>Precise and efficient management of library resources.</p>
+    </div>
+
+    <div class="why-card">
+      <span class="icon">✔️</span>
+      <h3>Time-Saving</h3>
+      <p>Automated processes save time and reduce manual effort.</p>
+    </div>
+
+    <div class="why-card">
+      <span class="icon">🔒</span>
+      <h3>Secure & Reliable</h3>
+      <p>Robust security measures to protect data and ensure system reliability.</p>
+    </div>
+  </div>
+</section>
+<section class="offer">
+  <h2>What We Offer</h2>
+
+  <div class="offer-grid">
+    <div class="offer-card">
+      <span class="icon">🔍</span>
+      <h3>Easy Book Search</h3>
+      <p>Quickly find books by title, author, or keyword.</p>
+    </div>
+
+    <div class="offer-card">
+      <span class="icon">📘</span>
+      <h3>Book Issue/Return</h3>
+      <p>Streamline the process of issuing and returning books.</p>
+    </div>
+
+    <div class="offer-card">
+      <span class="icon">📅</span>
+      <h3>Due Date/Fine Tracking</h3>
+      <p>Automated tracking of due dates and fines for overdue items.</p>
+    </div>
+
+    <div class="offer-card">
+      <span class="icon">👥</span>
+      <h3>User/Book Management</h3>
+      <p>Manage member accounts and book inventory efficiently.</p>
+    </div>
+
+    <div class="offer-card">
+      <span class="icon">🛡️</span>
+      <h3>Secure Login/Role-Based Access</h3>
+      <p>Secure access with role-based permissions for different user types.</p>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Brand & Links -->
+    <div class="footer-col">
+      <h3 class="logo">📚 Books World</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Books</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Policies -->
+    <div class="footer-col">
+      <h4> </h4>
+      <ul>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Address -->
+    <div class="footer-col">
+      <h4>Address</h4>
+      <p>45, west street, corner</p>
+      <p>3rd floor, Chennai - 60001</p>
+    </div>
+
+    <!-- Email & Social -->
+    <div class="footer-col">
+      <h4>Email</h4>
+      <p>paygen1234@gmail.com</p>
+
+      <h4 class="social-title">Social</h4>
+      <div class="social-icons">
+        <a href="#">🌐</a>
+        <a href="#">💬</a>
+        <a href="#">📸</a>
+        <a href="#">▶️</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2024 Academica Library. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  const navbar = document.getElementById("navbar");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 50) {
+      navbar.classList.add("scrolled");
+    } else {
+      navbar.classList.remove("scrolled");
+    }
+  });
+</script>
+
+</body>
+</html>
